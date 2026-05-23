@@ -2,14 +2,14 @@
 
 INSERT INTO region (id_region, nombre_region)
 VALUES
-(1, 'Biobío');
+(1, 'BiobÃ­o');
 
 
 -- COMUNAS
 
 INSERT INTO comuna (id_comuna, nombre_comuna, region_id_region)
 VALUES
-(11, 'Concepción', 1),
+(11, 'ConcepciÃ³n', 1),
 (12, 'Talcahuano', 1),
 (13, 'San Pedro de la Paz', 1);
 
@@ -23,10 +23,10 @@ INSERT INTO servicio (
     servicio_activo
 )
 VALUES
-(1, 'Electricidad', 'Servicios eléctricos', true),
-(2, 'Gasfitería', 'Reparaciones de agua y gas', true),
-(3, 'Carpintería', 'Trabajos de madera', true),
-(4, 'Cerrajería', 'Servicios de cerraduras', true);
+(1, 'Electricidad', 'Servicios elÃ©ctricos', true),
+(2, 'GasfiterÃ­a', 'Reparaciones de agua y gas', true),
+(3, 'CarpinterÃ­a', 'Trabajos de madera', true),
+(4, 'CerrajerÃ­a', 'Servicios de cerraduras', true);
 
 
 -- USUARIO ADMIN
@@ -50,7 +50,7 @@ VALUES (
     'Masculino',
     'admin@fixya.cl',
     '999999999',
-    '$2b$12$abcdefghijklmnopqrstuv',
+    '$2b$12$OGsE0sIxizrF/blpQ78Mqe9H/8ixzB34u.DGJ8IK3pqGP48lIWLUa',
     true,
     11,
     'ADMIN'
@@ -78,14 +78,14 @@ VALUES (
     'Femenino',
     'cliente@fixya.cl',
     '988888888',
-    '$2b$12$abcdefghijklmnopqrstuv',
+    '$2b$12$OGsE0sIxizrF/blpQ78Mqe9H/8ixzB34u.DGJ8IK3pqGP48lIWLUa',
     true,
     11,
     'CLIENTE'
 );
 
 
--- USUARIO TÉCNICO
+-- USUARIO TÃ‰CNICO
 
 INSERT INTO usuario (
     rut,
@@ -101,19 +101,19 @@ INSERT INTO usuario (
 )
 VALUES (
     '12311111-1',
-    'Técnico Demo',
+    'TÃ©cnico Demo',
     '1995-02-15',
     'Masculino',
     'tecnico@fixya.cl',
     '977777777',
-    '$2b$12$abcdefghijklmnopqrstuv',
+    '$2b$12$OGsE0sIxizrF/blpQ78Mqe9H/8ixzB34u.DGJ8IK3pqGP48lIWLUa',
     true,
     11,
     'TECNICO'
 );
 
 
--- TÉCNICO
+-- TÃ‰CNICO
 
 INSERT INTO tecnico (
     usuario_rut,
@@ -124,14 +124,14 @@ INSERT INTO tecnico (
 )
 VALUES (
     '12311111-1',
-    'Especialista en instalaciones eléctricas',
+    'Especialista en instalaciones elÃ©ctricas',
     5,
     'Senior',
     true
 );
 
 
--- TÉCNICO SERVICIO
+-- TÃ‰CNICO SERVICIO
 
 INSERT INTO tecnico_servicio (
     tecnico_usuario_rut,
@@ -143,7 +143,7 @@ VALUES (
 );
 
 
--- TÉCNICO COMUNA
+-- TÃ‰CNICO COMUNA
 
 INSERT INTO tecnico_comuna (
     tecnico_usuario_rut,

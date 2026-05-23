@@ -1,8 +1,12 @@
 from sqlalchemy.orm import Session
 from datetime import datetime
 
+from app.models.comuna import Comuna
 from app.models.cotizacion import Cotizacion
+from app.models.servicio import Servicio
 from app.models.solicitud import Solicitud
+from app.models.tecnico import Tecnico
+from app.models.usuario import Usuario
 from app.schemas.cotizacion_schema import CotizacionCreate, CotizacionUpdate
 from app.pdf.cotizacion_pdf import generar_pdf_cotizacion
 
@@ -26,7 +30,21 @@ def crear_cotizacion(db: Session, data: CotizacionCreate):
     ).first()
 
     if solicitud:
-        pdf_url = generar_pdf_cotizacion(nueva, solicitud)
+        cliente = db.query(Usuario).filter(Usuario.rut == solicitud.usuario_rut).first()
+        tecnico = db.query(Tecnico).filter(Tecnico.usuario_rut == data.tecnico_usuario_rut).first()
+        tecnico_usuario = db.query(Usuario).filter(Usuario.rut == data.tecnico_usuario_rut).first()
+        servicio = db.query(Servicio).filter(Servicio.id_servicio == solicitud.servicio_id_servicio).first()
+        comuna = db.query(Comuna).filter(Comuna.id_comuna == solicitud.comuna_id_comuna).first()
+
+        pdf_url = generar_pdf_cotizacion(
+            nueva,
+            solicitud,
+            cliente=cliente,
+            tecnico_usuario=tecnico_usuario,
+            tecnico=tecnico,
+            servicio=servicio,
+            comuna=comuna,
+        )
         nueva.archivo_pdf_url = pdf_url
 
         db.commit()

@@ -13,21 +13,21 @@ class ResenaResponse(BaseModel):
     id_resena: int
     solicitud_id_solicitud: int
     usuario_rut: str
-
     calificacion: float
     comentario: str
-
     fecha_resena: datetime
-
     resena_activa: str
     resena_reportada: Optional[str] = None
     motivo_reporte: Optional[str] = None
+    reporte_resuelto: Optional[str] = None
+    fecha_reporte: Optional[datetime] = None
+    fecha_resolucion: Optional[datetime] = None
+    admin_rut_resuelve: Optional[str] = None
 
-    
-class Config:
+    class Config:
         from_attributes = True
+
 
 class ResolverReporteResena(BaseModel):
     aprobar_publicacion: bool
     motivo_reporte: Optional[str] = None
-        

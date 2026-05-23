@@ -7,6 +7,7 @@ from datetime import datetime
 
 from app.dependencies import solo_admin, solo_tecnico
 from app.database import get_db
+from app.models.usuario import Usuario
 from app.services import documento_tecnico_service
 from app.schemas.documento_tecnico_schema import (
     DocumentoTecnicoResponse,
@@ -20,7 +21,13 @@ router = APIRouter(
 )
 
 
-# SUBIR DOCUMENTO TÉCNICO REAL - SOLO TÉCNICO
+def obtener_admin_actual(db: Session, current_user: dict):
+    admin = db.query(Usuario).filter(Usuario.correo == current_user.get("correo")).first()
+    if not admin:
+        return None
+    return admin
+
+
 @router.post("/", response_model=DocumentoTecnicoResponse)
 def subir_documento_tecnico(
     tecnico_usuario_rut: str = Form(...),
@@ -50,34 +57,21 @@ def subir_documento_tecnico(
     )
 
 
-# LISTAR TODOS LOS DOCUMENTOS
 @router.get("/", response_model=List[DocumentoTecnicoResponse])
 def listar_documentos_tecnicos(db: Session = Depends(get_db)):
     return documento_tecnico_service.listar_documentos_tecnicos(db)
 
 
-# LISTAR TÉCNICOS PENDIENTES DE VERIFICACIÓN - SOLO ADMIN
-@router.get(
-    "/tecnicos/pendientes-verificacion",
-    response_model=List[TecnicoPendienteVerificacionResponse]
-)
-def listar_tecnicos_pendientes_verificacion(
-    current_user: dict = Depends(solo_admin),
-    db: Session = Depends(get_db)
-):
+@router.get("/tecnicos/pendientes-verificacion", response_model=List[TecnicoPendienteVerificacionResponse])
+def listar_tecnicos_pendientes_verificacion(current_user: dict = Depends(solo_admin), db: Session = Depends(get_db)):
     return documento_tecnico_service.listar_tecnicos_pendientes_verificacion(db)
 
 
-# LISTAR DOCUMENTOS DE UN TÉCNICO
 @router.get("/tecnico/{rut}", response_model=List[DocumentoTecnicoResponse])
-def obtener_documentos_por_tecnico(
-    rut: str,
-    db: Session = Depends(get_db)
-):
+def obtener_documentos_por_tecnico(rut: str, db: Session = Depends(get_db)):
     return documento_tecnico_service.obtener_documentos_por_tecnico(db, rut)
 
 
-# APROBAR DOCUMENTO - SOLO ADMIN
 @router.put("/{id_documento}/aprobar", response_model=DocumentoTecnicoResponse)
 def aprobar_documento_tecnico(
     id_documento: int,
@@ -85,14 +79,10 @@ def aprobar_documento_tecnico(
     current_user: dict = Depends(solo_admin),
     db: Session = Depends(get_db)
 ):
-    return documento_tecnico_service.aprobar_documento_tecnico(
-        db,
-        id_documento,
-        data.usuario_rut
-    )
+    admin = obtener_admin_actual(db, current_user)
+    return documento_tecnico_service.aprobar_documento_tecnico(db, id_documento, admin.rut)
 
 
-# RECHAZAR DOCUMENTO - SOLO ADMIN
 @router.put("/{id_documento}/rechazar", response_model=DocumentoTecnicoResponse)
 def rechazar_documento_tecnico(
     id_documento: int,
@@ -100,8 +90,5 @@ def rechazar_documento_tecnico(
     current_user: dict = Depends(solo_admin),
     db: Session = Depends(get_db)
 ):
-    return documento_tecnico_service.rechazar_documento_tecnico(
-        db,
-        id_documento,
-        data.usuario_rut
-    )
+    admin = obtener_admin_actual(db, current_user)
+    return documento_tecnico_service.rechazar_documento_tecnico(db, id_documento, admin.rut)

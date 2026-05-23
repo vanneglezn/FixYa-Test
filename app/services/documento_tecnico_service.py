@@ -98,7 +98,7 @@ def rechazar_documento_tecnico(db: Session, id_documento: int, usuario_rut: str)
         )
 
     documento.documento_aprobado = False
-    documento.fecha_aprobacion = None
+    documento.fecha_aprobacion = datetime.utcnow()
     documento.usuario_rut = usuario_rut
 
     db.commit()
@@ -140,7 +140,8 @@ def verificar_tecnico_automaticamente(db: Session, tecnico_rut: str):
     
     documentos_requeridos = [
         "CERTIFICADO_TECNICO",
-        "ANTECEDENTES"
+        "ANTECEDENTES",
+        "IDENTIDAD"
     ]
 
     documentos_aprobados = db.query(DocumentoTecnico).filter(

@@ -8,7 +8,7 @@ from app.database import engine, Base
 from app.models import usuario, comuna, region
 from app.models import tecnico, tecnico_servicio, tecnico_comuna
 from app.models import solicitud, servicio, cotizacion
-from app.models import historial_solicitud, resena
+from app.models import historial_solicitud, resena, notificacion
 
 from app.routers.usuario_router import router as usuario_router
 from app.routers.tecnico_router import router as tecnico_router
@@ -33,7 +33,7 @@ app = FastAPI(
 # CORS PARA REACT
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # en producción se cambia
+    allow_origins=["*"],  # en producciÃ³n se cambia
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

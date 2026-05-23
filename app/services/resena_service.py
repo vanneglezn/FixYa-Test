@@ -1,39 +1,49 @@
 from datetime import datetime
-
+import re
+import unicodedata
 
 PALABRAS_OFENSIVAS = [
     "idiota",
     "estupido",
-    "estúpido",
     "imbecil",
-    "imbécil",
     "mierda",
     "weon",
-    "weón",
-    "ctm"
+    "weon",
+    "ctm",
+    "basura",
+    "inutil",
+    "maldito",
 ]
 
 
-def detectar_lenguaje_ofensivo(comentario: str) -> bool:
+def normalizar_texto(texto: str) -> str:
+    texto = texto or ""
+    texto = unicodedata.normalize("NFD", texto.lower())
+    texto = "".join(char for char in texto if unicodedata.category(char) != "Mn")
+    return texto
+
+
+def detectar_lenguaje_ofensivo(comentario: str):
     if not comentario:
-        return False
+        return False, None
 
-    comentario_lower = comentario.lower()
+    comentario_normalizado = normalizar_texto(comentario)
+    for palabra in PALABRAS_OFENSIVAS:
+        patron = rf"\b{re.escape(normalizar_texto(palabra))}\b"
+        if re.search(patron, comentario_normalizado):
+            return True, palabra
 
-    return any(
-        palabra in comentario_lower
-        for palabra in PALABRAS_OFENSIVAS
-    )
+    return False, None
 
 
 def preparar_estado_resena(comentario: str):
-    ofensiva = detectar_lenguaje_ofensivo(comentario)
+    ofensiva, palabra = detectar_lenguaje_ofensivo(comentario)
 
     if ofensiva:
         return {
             "resena_activa": "N",
             "resena_reportada": "S",
-            "motivo_reporte": "Lenguaje ofensivo detectado automáticamente",
+            "motivo_reporte": f"Lenguaje inapropiado detectado automáticamente: palabra '{palabra}'.",
             "fecha_reporte": datetime.utcnow(),
             "reporte_resuelto": "N"
         }

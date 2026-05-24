@@ -1,168 +1,95 @@
-````md
-# FixYa Backend
+FixYa-Test
 
-Backend del proyecto **FixYa** desarrollado con **FastAPI** y **PostgreSQL**.
+Sistema web para gestión de servicios técnicos desarrollado con:
 
----
+FastAPI (Backend)
+React + Vite (Frontend)
+PostgreSQL (Base de datos)
+Requisitos
 
-# Tecnologías utilizadas
+Instalar previamente:
 
-- Python
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Pydantic
-- JWT Authentication
-- Docker
-- Docker Compose
-- ReportLab
+Python 3.13+
+Node.js
+PostgreSQL
+pgAdmin
+Git
+Clonar repositorio
+git clone https://github.com/vanneglezn/FixYa-Test.git
 
----
+Entrar al proyecto:
 
-# Instalación del proyecto
+cd FixYa-Test
+Configuración Backend
 
-## 1. Clonar repositorio
+Entrar a carpeta app:
 
-```bash
-git clone https://github.com/vanneglezn/FixYa.git
-```
+cd app
 
----
+Crear entorno virtual:
 
-## 2. Entrar al proyecto
+python -m venv .venv
 
-```bash
-cd FixYa/backend
-```
+Activar entorno virtual:
 
----
+Windows
+.\.venv\Scripts\Activate.ps1
 
-## 3. Crear entorno virtual
+Instalar dependencias:
 
-```bash
-python -m venv venv
-```
-
----
-
-## 4. Activar entorno virtual
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Linux / Mac
-
-```bash
-source venv/bin/activate
-```
-
----
-
-## 5. Instalar dependencias
-
-```bash
 pip install -r requirements.txt
-```
+Configuración PostgreSQL
 
----
+Instalar PostgreSQL y pgAdmin.
 
-# Configuración de variables de entorno
+Crear base de datos:
 
-Crear archivo `.env`
+fixya
 
-Ejemplo:
+Usuario:
 
-```env
-DATABASE_URL=postgresql://postgres:1234@localhost/fixya
-SECRET_KEY=clave_secreta
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-```
+postgres
 
----
+Contraseña:
 
-# Ejecutar proyecto localmente
+1234
+Configuración database.py
 
-```bash
+Verificar que el archivo app/database.py tenga:
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+psycopg://postgres:1234@localhost:5432/fixya"
+)
+Ejecutar Backend
+
+Desde la raíz del proyecto:
+
 uvicorn app.main:app --reload
-```
 
----
+Backend disponible en:
 
-# Ejecutar proyecto con Docker
+http://127.0.0.1:8000
 
-## Levantar contenedores
+Swagger:
 
-```bash
-docker compose up --build
-```
-
----
-
-## Detener contenedores
-
-```bash
-docker compose down
-```
-
----
-
-# Contenedores utilizados
-
-- `fixya_backend`
-  - API FastAPI
-
-- `fixya_postgres`
-  - Base de datos PostgreSQL
-
----
-
-# Documentación Swagger
-
-Disponible en:
-
-```txt
 http://127.0.0.1:8000/docs
-```
+Configuración Frontend
 
-o
+Abrir otra terminal.
 
-```txt
-http://localhost:8000/docs
-```
+Entrar a frontend:
 
----
+cd frontend
 
-# Funcionalidades implementadas
+Instalar dependencias:
 
-- Gestión de usuarios
-- Autenticación JWT
-- Roles de usuario
-  - ADMIN
-  - CLIENTE
-  - TECNICO
-- Gestión de técnicos
-- Marketplace de técnicos
-- Solicitudes de servicios
-- Asignación de técnicos
-- Gestión de estados de solicitudes
-- Dashboard administrador
-- Dashboard técnico
-- Dashboard cliente
-- Cotizaciones
-- Reseñas y ratings
-- Notificaciones
-- Generación de PDF
-- Subida de archivos
+npm install
 
----
+Ejecutar frontend:
 
-# Estado actual del proyecto
+npm run dev
 
-Backend funcional y conectado a PostgreSQL.
+Frontend disponible en:
 
-Frontend responsive en desarrollo con React.
-````
+http://localhost:5173

@@ -5,7 +5,7 @@ import os
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:postgres@localhost:5432/fixya_db"
+    "postgresql+psycopg://postgres:1234@localhost:5432/fixya"
 )
 engine = create_engine(DATABASE_URL)
 
